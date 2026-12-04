@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LidarTest Pro - 激光雷达自动化测试平台</title>
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-card: #111827;
+            --bg-hover: #1a2332;
+            --border-color: #1e293b;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-yellow: #f59e0b;
+            --accent-purple: #8b5cf6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        /* 顶部导航栏 */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 56px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .navbar-brand .icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+        }
+        .navbar-brand span { color: var(--accent-cyan); }
+        .nav-status {
+            display: flex; align-items: center; gap: 20px;
+            font-size: 13px; color: var(--text-secondary);
+        }
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        .status-dot.online { background: var(--accent-green); box-shadow: 0 0 6px var(--accent-green); }
+        .status-dot.offline { background: var(--accent-red); }
+
+        /* 主体布局 */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            min-height: calc(100vh - 56px);
+        }
+
+        /* 左侧边栏 */
+        .sidebar {
+            background: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            padding: 16px 12px;
+        }
+        .sidebar-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            padding: 8px 12px;
+            margin-bottom: 4px;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            margin-bottom: 2px;
+        }
+        .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+        .nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+        .nav-badge {
+            margin-left: auto;
+            background: var(--accent-red);
+            color: #fff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* 内容区 */
+        .content {
+            padding: 24px;
+            overflow-y: auto;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .page-title { font-size: 22px; font-weight: 700; }
+        .page-subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+        /* 按钮 */
+        .btn {
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #fff;
+        }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+        .btn-outline:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .btn-group { display: flex; gap: 8px; }
+
+        /* 卡片网格 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+        }
+        .stat-card.blue::before { background: var(--accent-blue); }
+        .stat-card.green::before { background: var(--accent-green); }
+        .stat-card.cyan::before { background: var(--accent-cyan); }
+        .stat-card.purple::before { background: var(--accent-purple); }
+        .stat-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+        .stat-value { font-size: 28px; font-weight: 700; }
+        .stat-value .unit { font-size: 14px; color: var(--text-secondary); font-weight: 400; margin-left: 4px; }
+        .stat-change {
+            font-size: 12px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .stat-change.up { color: var(--accent-green); }
+        .stat-change.down { color: var(--accent-red); }
+
+        /* 主内容双栏 */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 16px;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .card-title { font-size: 15px; font-weight: 600; }
+        .card-body { padding: 20px; }
+
+        /* 点云画布 */
+        #pointcloudCanvas {
+            width: 100%;
+            height: 400px;
+            background: radial-gradient(ellipse at center, #0f1724 0%, #060a12 100%);
+            border-radius: 8px;
+        }
+        .canvas-toolbar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .tool-btn {
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .tool-btn.active {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: #fff;
+        }
+
+        /* 测试报告表格 */
+        .test-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .test-table th {
+            text-align: left;
+            padding: 10px 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 12px;
+        }
+        .test-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(30,41,59,0.5);
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-pass { background: rgba(16,185,129,0.15); color: var(--accent-green); }
+        .badge-fail { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+        .badge-warn { background: rgba(245,158,11,0.15); color: var(--accent-yellow); }
+
+        /* 进度条 */
+        .progress-bar {
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+        .progress-fill.green { background: var(--accent-green); }
+        .progress-fill.blue { background: var(--accent-blue); }
+        .progress-fill.cyan { background: var(--accent-cyan); }
+
+        /* 实时日志 */
+        .log-container {
+            height: 200px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+        .log-line { padding: 2px 0; }
+        .log-time { color: var(--text-secondary); }
+        .log-info { color: var(--accent-cyan); }
+        .log-success { color: var(--accent-green); }
+        .log-error { color: var(--accent-red); }
+        .log-warn { color: var(--accent-yellow); }
+
+        /* 底部信息栏 */
+        .footer-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .footer-metrics {
+            display: flex;
+            gap: 24px;
+        }
+        .footer-metric span { color: var(--text-primary); font-weight: 600; margin-left: 4px; }
+
+        /* 动画 */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .anim-pulse { animation: pulse 2s ease-in-out infinite; }
+
+        /* 滚动条 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav class="navbar">
+    <div class="navbar-brand">
+        <div class="icon">📡</div>
+        <div>LidarTest <span>Pro</span></div>
+    </div>
+    <div class="nav-status">
+        <div><span class="status-dot online"></span>设备已连接 · OS1-128</div>
+        <div>IP: 192.168.1.200</div>
+        <div id="currentTime">--:--:--</div>
+    </div>
+</nav>
+
+<div class="main-layout">
+    <!-- 左侧边栏 -->
+    <aside class="sidebar">
+        <div class="sidebar-title">测试模块</div>
+        <div class="nav-item active" onclick="switchTab(this, 'overview')">
+            <span class="nav-icon">📊</span> 总览面板
+        </div>
+        <div class="nav-item" onclick="switchTab(this, 'distance')">
+            <span class="nav-icon">📏</span> 测距精度测试
+        </div>
+        <div class="nav-item" onclick="switchTab(this, 'fov')">
+            <span class="nav-icon">🔭</span> FOV 视场角
+        </div>
+        <div class="nav-item" onclick="switchTab(this, 'resolution')">
+            <span class="nav-icon">🎯</span> 角度分辨率
+        </div>
+        <div class="nav-item" onclick="switchTab(this, 'pointcloud')">
+            <span class="nav-icon">☁️</span> 点云可视化
+        </div>
+        <div class="nav-item" onclick="switchTab(this, 'report')">
+            <span class="nav-icon">📋</span> 测试报告
+            <span class="nav-badge">3</span>
+        </div>
+
+        <div class="sidebar-title" style="margin-top: 24px;">快速操作</div>
+        <div class="nav-item" onclick="startAllTests()">
+            <span class="nav-icon">▶️</span> 一键全测
+        </div>
+        <div class="nav-item">
+            <span class="nav-icon">📁</span> 导入数据
+        </div>
+        <div class="nav-item">
+            <span class="nav-icon">⚙️</span> 参数配置
+        </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="content">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <div>
+                <div class="page-title">测试总览面板</div>
+                <div class="page-subtitle">LidarTest Pro v2.1.0 · 上次测试: 2026-09-22 14:35:28</div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-outline" onclick="exportReport()">📥 导出报告</button>
+                <button class="btn btn-primary" onclick="startAllTests()">▶ 开始测试</button>
+            </div>
+        </div>
+
+        <!-- 核心指标卡片 -->
+        <div class="stats-grid">
+            <div class="stat-card blue">
+                <div class="stat-label">测距精度 (σ)</div>
+                <div class="stat-value">±2.3<span class="unit">cm</span></div>
+                <div class="stat-change up">↑ 优于标称值 15%</div>
+                <div class="progress-bar"><div class="progress-fill blue" style="width:85%"></div></div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-label">测距准度 (偏差)</div>
+                <div class="stat-value">+0.8<span class="unit">cm</span></div>
+                <div class="stat-change up">↑ 系统偏差极小</div>
+                <div class="progress-bar"><div class="progress-fill green" style="width:92%"></div></div>
+            </div>
+            <div class="stat-card cyan">
+                <div class="stat-label">水平 FOV</div>
+                <div class="stat-value">120.5<span class="unit">°</span></div>
+                <div class="stat-change up">↑ 标称 120° · 合格</div>
+                <div class="progress-bar"><div class="progress-fill cyan" style="width:100%"></div></div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-label">垂直 FOV</div>
+                <div class="stat-value">25.3<span class="unit">°</span></div>
+                <div class="stat-change up">↑ 标称 25° · 合格</div>
+                <div class="progress-bar"><div class="progress-fill green" style="width:100%"></div></div>
+            </div>
+        </div>
+
+        <!-- 双栏内容 -->
+        <div class="content-grid">
+            <!-- 左侧：点云可视化 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🌐 实时点云预览 (墙面法 FOV 测试场景)</div>
+                    <div class="canvas-toolbar">
+                        <button class="tool-btn active" onclick="setViewMode('3d')">3D</button>
+                        <button class="tool-btn" onclick="setViewMode('top')">俯视</button>
+                        <button class="tool-btn" onclick="setViewMode('side')">侧视</button>
+                        <button class="tool-btn" onclick="toggleIntensity()">强度着色</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="pointcloudCanvas"></canvas>
+                    <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--text-secondary);">
+                        <div>总点数: <span style="color:var(--text-primary);font-weight:600" id="totalPoints">12,458</span></div>
+                        <div>帧率: <span style="color:var(--text-primary);font-weight:600">10 FPS</span></div>
+                        <div>墙面点数: <span style="color:var(--accent-green);font-weight:600">8,932</span></div>
+                        <div>HFOV: <span style="color:var(--accent-cyan);font-weight:600">120.5°</span> | VFOV: <span style="color:var(--accent-cyan);font-weight:600">25.3°</span>

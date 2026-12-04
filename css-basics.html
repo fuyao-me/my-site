@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS 基础 - Web 基础知识库</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="logo"></div>
+            <div>Web <span>Basics</span></div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">首页</a>
+            <a href="html-basics.html" class="nav-link">HTML</a>
+            <a href="css-basics.html" class="nav-link active">CSS</a>
+            <a href="js-basics.html" class="nav-link">JavaScript</a>
+        </div>
+    </nav>
+
+    <!-- 主体内容 -->
+    <div class="container">
+        <a href="index.html" class="back-link">← 返回首页</a>
+
+        <div class="page-header">
+            <h1> CSS 基础</h1>
+            <p>CSS（Cascading Style Sheets）是网页的“化妆师”，负责控制网页的排版、颜色、字体和布局。</p>
+        </div>
+
+        <!-- 什么是 CSS -->
+        <div class="section">
+            <h2>什么是 CSS？ <span class="tag tag-css">核心</span></h2>
+            <p>CSS 是一种样式表语言，用于描述 HTML 文档的呈现方式。它可以将网页的结构（HTML）与表现（样式）完全分离。</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span class="code-lang">CSS</span>
+                </div>
+                <pre><span class="comment">/* 改变所有段落的字体颜色为蓝色 */</span>
+<span class="selector">p</span> {
+    <span class="property">color</span>: <span class="value">blue</span>;
+    <span class="property">font-size</span>: <span class="value">16px</span>;
+}</pre>
+            </div>
+        </div>
+
+        <!-- 引入 CSS 的方式 -->
+        <div class="section">
+            <h2>引入 CSS 的三种方式 <span class="tag tag-css">基础</span></h2>
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>方式</th>
+                        <th>写法</th>
+                        <th>优缺点</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>外部样式</td>
+                        <td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td>
+                        <td>最常用，便于维护，可复用</td>
+                    </tr>
+                    <tr>
+                        <td>内部样式</td>
+                        <td><code>&lt;style&gt; p { color: blue; } &lt;/style&gt;</code></td>
+                        <td>写在 HTML 头部，适合单页面特殊样式</td>
+                    </tr>
+                    <tr>
+                        <td>内联样式</td>
+                        <td><code>&lt;p style="color: blue;"&gt;</code></td>
+                        <td>写在标签里，不建议使用，难以维护</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 核心知识点 -->
+        <div class="section">
+            <h2>核心知识点 <span class="tag tag-css">重点</span></h2>
+            <ul class="knowledge-list">
+                <li>
+                    <span class="bullet bullet-blue">1</span>
+                    <div>
+                        <strong>选择器：</strong>通过元素名（<code>p</code>）、类（<code>.class</code>）、ID（<code>#id</code>）来选中需要添加样式的 HTML 元素。
+                    </div>
+                </li>
+                <li>
+                    <span class="bullet bullet-blue">2</span>
+                    <div>
+                        <strong>盒模型：</strong>网页中每个元素都是一个盒子，由内容（Content）、内边距（Padding）、边框（Border）和外边距（Margin）组成。
+                    </div>
+                </li>
+                <li>
+                    <span class="bullet bullet-blue">3</span>
+                    <div>
+                        <strong>Flex 弹性布局：</strong>现代网页最常用的布局方式，轻松实现水平垂直居中、自适应排列等复杂排版。
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer">
+        <p> Web Basics Knowledge Base · 纯静态多页面项目 · 无需后端即可运行</p>
+    </div>
+
+</body>
+</html>
