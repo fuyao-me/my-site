@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML 基础 - Web 基础知识库</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="logo"></div>
+            <div>Web <span>Basics</span></div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">首页</a>
+            <a href="html-basics.html" class="nav-link active">HTML</a>
+            <a href="css-basics.html" class="nav-link">CSS</a>
+            <a href="js-basics.html" class="nav-link">JavaScript</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="index.html" class="back-link">← 返回首页</a>
+
+        <div class="page-header">
+            <h1>📄 HTML 基础</h1>
+            <p>HTML（HyperText Markup Language）是构建网页的骨架，所有网页内容都基于 HTML 标签来组织。</p>
+        </div>
+
+        <!-- 什么是 HTML -->
+        <div class="section">
+            <h2>什么是 HTML？ <span class="tag tag-html">核心</span></h2>
+            <p>HTML 不是一门编程语言，而是一种<strong>标记语言</strong>。它通过一系列预定义的标签（Tag）来描述网页的结构和内容，比如哪里是标题、哪里是段落、哪里是图片等。</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span class="code-lang">HTML</span>
+                </div>
+                <pre><span class="comment">&lt;!-- 一个最简单的 HTML 页面 --&gt;</span>
+<span class="tag-name">&lt;!DOCTYPE html&gt;</span>
+<span class="tag-name">&lt;html</span> <span class="attr-name">lang</span>=<span class="attr-value">"zh-CN"</span><span class="tag-name">&gt;</span>
+<span class="tag-name">&lt;head&gt;</span>
+    <span class="tag-name">&lt;meta</span> <span class="attr-name">charset</span>=<span class="attr-value">"UTF-8"</span><span class="tag-name">&gt;</span>
+    <span class="tag-name">&lt;title&gt;</span>我的网页<span class="tag-name">&lt;/title&gt;</span>
+<span class="tag-name">&lt;/head&gt;</span>
+<span class="tag-name">&lt;body&gt;</span>
+    <span class="tag-name">&lt;h1&gt;</span>Hello, World!<span class="tag-name">&lt;/h1&gt;</span>
+    <span class="tag-name">&lt;p&gt;</span>这是我的第一个网页。<span class="tag-name">&lt;/p&gt;</span>
+<span class="tag-name">&lt;/body&gt;</span>
+<span class="tag-name">&lt;/html&gt;</span></pre>
+            </div>
+        </div>
+
+        <!-- 常用文本标签 -->
+        <div class="section">
+            <h2>常用文本标签 <span class="tag tag-html">基础</span></h2>
+            <p>HTML 提供了丰富的文本标签，用于构建结构化的内容层次。</p>
+
+            <ul class="knowledge-list">
+                <li>
+                    <span class="bullet bullet-orange">H</span>
+                    <div><code>&lt;h1&gt;</code> ~ <code>&lt;h6&gt;</code>：六级标题，<code>&lt;h1&gt;</code> 级别最高，一个页面建议只用一个 <code>&lt;h1&gt;</code>。</div>
+                </li>
+                <li>
+                    <span class="bullet bullet-orange">P</span>
+                    <div><code>&lt;p&gt;</code>：段落标签，用于包裹文本段落。</div>
+                </li>
+                <li>
+                    <span class="bullet bullet-orange">A</span>
+                    <div><code>&lt;a href="url"&gt;</code>：超链接，<code>href</code> 指定目标地址，<code>target="_blank"</code> 在新标签页打开。</div>
+                </li>
+                <li>
+                    <span class="bullet bullet-orange">I</span>
+                    <div><code>&lt;img src="url" alt="描述"&gt;</code>：嵌入图片，<code>alt</code> 提供替代文本（无障碍友好）。</div>
+                </li>
+                <li>
+                    <span class="bullet bullet-orange">L</span>
+                    <div><code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code> + <code>&lt;li&gt;</code>：无序列表 / 有序列表。</div>
+                </li>
+                <li>
+                    <span class="bullet bullet-orange">S</span>
+                    <div><code>&lt;strong&gt;</code>：语义加粗（表示重要性）；<code>&lt;em&gt;</code>：语义强调（斜体）。</div>
+                </li>
+                <li>
+                    <span class="bullet bullet-orange">B</span>
+                    <div><code>&lt;br&gt;</code>：强制换行（空元素，无需闭合）；<code>&lt;hr&gt;</code>：水平分隔线。</div>
+                </li>
+            </ul>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span class="code-lang">HTML</span>
+                </div>
+                <pre><span class="tag-name">&lt;h1&gt;</span>文章主标题<span class="tag-name">&lt;/h1&gt;</span>
+<span class="tag-name">&lt;h2&gt;</span>章节标题<span class="tag-name">&lt;/h2&gt;</span>
+<span class="tag-name">&lt;p&gt;</span>这是一个段落，包含 <span class="tag-name">&lt;strong&gt;</span>重要文字<span class="tag-name">&lt;/strong&gt;</span> 和 <span class="tag-name">&lt;a</span> <span class="attr-name">href</span>=<span class="attr-value">"https://example.com"</span><span class="tag-name">&gt;</span>链接<span class="tag-name">&lt;/a&gt;</span>。<span class="tag-name">&lt;/p&gt;</span>
+<span class="tag-name">&lt;ul&gt;</span>
+    <span class="tag-name">&lt;li&gt;</span>列表项一<span class="tag-name">&lt;/li&gt;</span>
+    <span class="tag-name">&lt;li&gt;</span>列表项二<span class="tag-name">&lt;/li&gt;</span>
+<span class="tag-name">&lt;/ul&gt;</span></pre>
+            </div>
+        </div>
+
+        <!-- 语义化元素 -->
+        <div class="section">
+            <h2>HTML5 语义化元素 <span class="tag tag-html">进阶</span></h2>
+            <p>HTML5 引入了语义化标签，让代码结构更清晰，对搜索引擎（SEO）和无障碍访问（屏幕阅读器）更友好。</p>
+
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>标签</th>
+                        <th>作用</th>
+                        <th>典型场景</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;header&gt;</code></td>
+                        <td>页眉 / 区块头部</td>
+                        <td>网站顶部、文章头部</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;nav&gt;</code></td>
+                        <td>导航链接区域</td>
+                        <td>主导航菜单、面包屑</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;main&gt;</code></td>
+                        <td>页面主要内容（唯一）</td>
+                        <td>页面核心内容区</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;section&gt;</code></td>
+                        <td>有主题的章节分组</td>
+                        <td>产品介绍模块、功能区块</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;article&gt;</code></td>
+                        <td>独立完整的内容</td>
+                        <td>博客文章、新闻、评论</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;aside&gt;</code></td>
+                        <td>侧边栏 / 附加信息</td>
+                        <td>侧边栏、广告、相关推荐</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;footer&gt;</code></td>
+                        <td>页脚 / 区块底部</td>
+                        <td>版权信息、联系方式</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span class="code-lang">HTML</span>
+                </div>
+                <pre><span class="tag-name">&lt;header&gt;</span>
+    <span class="tag-name">&lt;nav&gt;</span>
+        <span class="tag-name">&lt;a</span> <span class="attr-name">href</span>=<span class="attr-value">"/"</span><span class="tag-name">&gt;</span>首页<span class="tag-name">&lt;/a&gt;</span>
+        <span class="tag-name">&lt;a</span> <span class="attr-name">href</span>=<span class="attr-value">"/about"</span><span class="tag-name">&gt;</span>关于<span class="tag-name">&lt;/a&gt;</span>
+    <span class="tag-name">&lt;/nav&gt;</span>
+<span class="tag-name">&lt;/header&gt;</span>
+
+<span class="tag-name">&lt;main&gt;</span>
+    <span class="tag-name">&lt;article&gt;</span>
+        <span class="tag-name">&lt;h2&gt;</span>文章标题<span class="tag-name">&lt;/h2&gt;</span>
+        <span class="tag-name">&lt;p&gt;</span>文章内容...<span class="tag-name">&lt;/p&gt;</span>
+    <span class="tag-name">&lt;/article&gt;</span>
+    <span class="tag-name">&lt;aside&gt;</span>
+        <span class="tag-name">&lt;p&gt;</span>相关推荐...<span class="tag-name">&lt;/p&gt;</span>
+    <span class="tag-name">&lt;/aside&gt;</span>
+<span class="tag-name">&lt;/main&gt;</span>
+
+<span class="tag-name">&lt;footer&gt;</span>
+    <span class="tag-name">&lt;p&gt;</span>© 2026 我的网站<span class="tag-name">&lt;/p&gt;</span>
+<span class="tag-name">&lt;/footer&gt;</span></pre>
+            </div>
+        </div>
+
+        <!-- 表单 -->
+        <div class="section">
+            <h2>表单（Form） <span class="tag tag-html">交互</span></h2>
+            <p>表单是网页与用户交互的核心组件，用于收集用户输入的数据（如登录、注册、搜索等）。</p>
+
+            <ul class="knowledge-list">
+                <li>
+                    <span class="bullet bullet-orange">F</span>
+                    <div><code>&lt;form&gt;</code>：表单容器，<code>action</code> 指定提交地址，<code>method</code> 指定提交方式（GET / POST）。</div>
+                </li>
+                <li>
+                    <span class="bullet bullet-orange">I</span>
+                    <div><code>&lt;input&gt;</code>：输入字段，通过 <code>type</code> 属性区分类型（text、password、email、checkbox、radio、file 等）。</div>
